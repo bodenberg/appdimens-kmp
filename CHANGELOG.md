@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Inches were 25.4 times too small.** `toDpFromInch`, `toPxFromInch`, `toSpFromInch`, `toInch`, `.inch` and the radius in inches divided by 25.4 although `xdpi` already is pixels per inch. `1f.inch` on a 160 dpi screen is now 160 dp, as on Android, not 6.3.
 - **Auto-resize steps no longer drift.** Each step is `min + i × step` instead of a running `Float` sum, which moved the last candidates of long ranges.
+- **Custom strategies:** formulas and JSON documents nested without end are refused with the normal error (more than 64 levels, or 300 operators in a formula). They crashed the app with a `StackOverflowError`.
 - **Web: `defaultPlatformContext()` no longer divides the window by `devicePixelRatio`.** `innerWidth` is already in CSS px (dp), so a 390 px wide window on a 3x screen was read as 130 dp. Only code outside `AppDimensProvider` was affected.
 
 ---
