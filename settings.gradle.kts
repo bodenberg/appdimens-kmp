@@ -7,6 +7,9 @@ pluginManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
+        // Google's official mirror of Maven Central. Central answers 429 (Too Many Requests) to CI runners;
+        // what the mirror lacks still comes from mavenCentral().
+        maven(url = "https://maven-central.storage-download.googleapis.com/maven2/")
         mavenCentral()
         gradlePluginPortal()
     }
@@ -24,6 +27,7 @@ dependencyResolutionManagement {
     //    no Maven Central, então o repositório dev do Compose NÃO faz parte do path.
     repositories {
         google()
+        maven(url = "https://maven-central.storage-download.googleapis.com/maven2/")
         mavenCentral()
     }
 }
