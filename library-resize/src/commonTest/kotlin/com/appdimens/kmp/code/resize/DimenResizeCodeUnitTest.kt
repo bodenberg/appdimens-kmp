@@ -3,6 +3,7 @@ package com.appdimens.kmp.code.resize
 import com.appdimens.kmp.common.UiModeType
 import com.appdimens.kmp.core.AppDimensContext
 import com.appdimens.kmp.core.AutoResizePercentBasis
+import com.appdimens.kmp.core.ResizeRangePx
 import com.appdimens.kmp.core.ScreenConfiguration
 import kotlin.test.assertEquals
 import kotlin.test.Test
@@ -29,6 +30,13 @@ class DimenResizeCodeUnitTest {
         override val xdpi: Float get() = density * 160f
         override val isInMultiWindowMode: Boolean get() = false
         override val uiModeType: UiModeType get() = UiModeType.UNDEFINED
+    }
+
+    @Test
+    fun resizeSteps_doNotDrift() {
+        val steps = ResizeRangePx(0f, 400f, 0.1f).steps
+        assertEquals(4001, steps.size)
+        for (i in steps.indices) assertEquals((i * 0.1f.toDouble()).toFloat(), steps[i], 1e-6f)
     }
 
     @Test

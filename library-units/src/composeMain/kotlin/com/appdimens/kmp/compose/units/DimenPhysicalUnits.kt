@@ -236,7 +236,7 @@ object DimenPhysicalUnits {
         return DimenCache.getOrPut(cacheKey, appContext) {
             val density = appContext?.density ?: 1f
             val xdpi = appContext?.xdpi ?: 160f
-            inches * xdpi / MM_TO_INCH_FACTOR / density
+            inches * xdpi / density // xdpi is already pixels per inch
         }
     }
 
