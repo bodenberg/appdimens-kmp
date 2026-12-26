@@ -143,6 +143,8 @@ fun SdpDemoScreen() {
                         }
                     }
 
+                    ScreenCard()
+
                     // ── 1. CORE EXTENSIONS (sdp / hdp / wdp) ───────────────────
                     SectionTitle("1. Core Extensions")
 
@@ -315,7 +317,20 @@ fun SdpDemoScreen() {
 
                     AutoResizeExamplesCard()
 
+                    // ── 6. CUSTOM STRATEGIES ───────────────────────────────────
+                    SectionTitle("6. Custom Strategies")
+
                     CustomStrategyExampleCard()
+
+                    // ── 7. TEXT AND FONT SIZE ──────────────────────────────────
+                    SectionTitle("7. Text and Font Size")
+
+                    FontScaleCard()
+
+                    // ── 8. PHYSICAL UNITS ──────────────────────────────────────
+                    SectionTitle("8. Physical Units")
+
+                    PhysicalUnitsCard()
                 }
             }
         }

@@ -8,7 +8,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,6 +31,7 @@ import com.appdimens.kmp.compose.custom.explainCurrent
 import com.appdimens.kmp.custom.CustomPresets
 import com.appdimens.kmp.custom.CustomScaleStrategy
 import com.appdimens.kmp.custom.DeviceClass
+import com.appdimens.kmp.custom.ScalingStrategies
 import com.appdimens.kmp.custom.ScalingStrategy
 import com.appdimens.kmp.custom.scalingFormula
 import com.appdimens.kmp.custom.scalingStrategy
@@ -59,6 +61,28 @@ val DemoProduct: ScalingStrategy = CustomScaleStrategy { (width / 360f).coerceIn
 /** EN Code formula: the result is the final value. PT Fórmula em código: o resultado é o valor final. */
 val DemoCode: ScalingStrategy = scalingFormula { if (tablet) base * 1.2f else base * pow(sw / 360f, 0.8f) }
 
+/**
+ * EN The same JSON document works on every AppDimens platform, so it can come from a file or a server.
+ * PT O mesmo documento JSON funciona em todas as plataformas AppDimens, então pode vir de um arquivo ou servidor.
+ */
+val DemoFromJson: Map<String, ScalingStrategy> = ScalingStrategies.loadJson(
+    """
+    {
+      "version": 1,
+      "strategies": [
+        {
+          "id": "jsonBrand",
+          "reference": { "width": 360, "height": 640 },
+          "curve": { "type": "power", "exponent": 0.8 },
+          "clamp": { "min": 0.85, "max": 1.6 }
+        },
+        { "id": "jsonDense", "extends": "jsonBrand", "multiplier": 0.85 }
+      ]
+    }
+    """
+)
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CustomStrategyExampleCard() {
     Card(
@@ -73,7 +97,7 @@ fun CustomStrategyExampleCard() {
         ) {
             Text("Custom strategies (cdp / csp)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             Text(DemoBrand.explainCurrent(), fontSize = 11.csp(DemoBrand), color = Color(0xFF6A1B9A))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 DemoBox("demoBrand", 48.cdp(DemoBrand))
                 DemoBox("tabletFriendly", 48.cdp(CustomPresets.TABLET_FRIENDLY))
                 DemoBox("gameHud", 48.cdp(CustomPresets.GAME_HUD))
@@ -81,6 +105,7 @@ fun CustomStrategyExampleCard() {
                 DemoBox("inline", 48.cdp("base * pow(sw / 360, 0.8)"))
                 DemoBox("factor", 48.cdp(DemoProduct))
                 DemoBox("code", 48.cdp(DemoCode))
+                DemoFromJson.forEach { (id, strategy) -> DemoBox(id, 48.cdp(strategy)) }
             }
             // EN Every cdp/csp without an explicit strategy inside the scope uses DemoBrand.
             // PT Todo cdp/csp sem estratégia explícita dentro do escopo usa DemoBrand.
