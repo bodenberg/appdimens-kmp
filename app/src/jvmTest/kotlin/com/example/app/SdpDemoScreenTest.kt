@@ -9,10 +9,12 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.runSkikoComposeUiTest
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.Density
+import com.appdimens.kmp.code.units.DimenPhysicalUnits
 import com.appdimens.kmp.core.AppDimensProvider
 import com.example.app.compose.DemoCalcStrategy
 import com.example.app.compose.SdpDemoScreen
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 /** Opens the demo in windows of several sizes and checks what it shows. */
 @OptIn(ExperimentalTestApi::class)
@@ -47,6 +49,9 @@ class SdpDemoScreenTest {
     fun physicalUnitsUseTheDensity() = demo(360f, 740f) {
         shows("1.inch = 160.0 dp")
         shows("25.mm = 157.5 dp")
+        // The same conversions outside Compose.
+        assertEquals(160f, DimenPhysicalUnits.toDpFromInch(1f, null), 0.01f)
+        assertEquals(160f, DimenPhysicalUnits.toDpFromMm(25.4f, null), 0.01f)
     }
 
     @Test

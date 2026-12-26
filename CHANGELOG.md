@@ -21,6 +21,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - The device class is chosen per target via `expect`/`actual`.
 - **Core:** `DimenCache.CalcType.CUSTOM` (ordinal 15) + `DimenCache.buildCustomKey`. The strategy id lives in the key's sensitivity bits, so strategies never alias. Factor-only strategies take the one-multiply bypass lane; value-dependent ones are cached per window snapshot.
 
+### Fixed
+
+- **Inches were 25.4 times too small** in `appdimens-kmp-units`: `1.inch`, `toInch`, `toDpFromInch`, `toPxFromInch`, `toSpFromInch` and the radius helpers with `UnitType.INCH`. One inch is now 160 dp on a 160 dpi screen, as on Android.
+
 ---
 
 ### CI
