@@ -2,7 +2,7 @@
 
 This folder goes deeper into each **scaling strategy** in [AppDimens Dynamic](../README.md): what it is, the formula, how to import it, and when to pick each mode. Each strategy’s code lives in `com.appdimens.kmp.compose.<strategy>` and `com.appdimens.kmp.code.<strategy>` with **no cross-imports** between strategies.
 
-**Modules (3.2.0):** principal `appdimens-kmp` (scaled + core/common/plain); strategy modules `appdimens-kmp-<strategy>`; BOM `appdimens-kmp-bom`. See [README — Installation](../README.md#installation-v101) · [MODULES.md](MODULES.md).
+**Modules (3.2.0):** principal `appdimens-kmp` (scaled + core/common/plain); strategy modules `appdimens-kmp-<strategy>`; BOM `appdimens-kmp-bom`. See [README — Installation](../README.md#installation-v320) · [MODULES.md](MODULES.md).
 
 ### 1.0.0 Changes (KMP port)
 
@@ -40,7 +40,7 @@ For **cache, bypass, and performance**, see also [library/PERFORMANCE.md](../lib
 
 **Package index:** [index.md](index.md).
 
-**Note:** Dokka HTML export can be generated per module (`./gradlew :library:dokkaGenerateHtml`); the committed docs are the strategy guides and this index.
+**Note:** the committed docs are the strategy guides and this index; the KDoc is in the source files.
 
 ## Summary
 

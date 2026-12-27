@@ -536,7 +536,7 @@ The following tables list **every** `Number` extension property in **scaled** mo
 When the library adds a new property or facilitator, update:
 
 1. The Kotlin sources under `library/.../compose/` (scaled) or `library-<strategy>/.../compose/<strategy>/` (satellites).
-2. This file (or regenerate Appendix A with the project script).
+2. This file, Appendix A included.
 3. The strategy overview in [scaled.md](scaled.md) / the matching `DOCUMENTATION/<strategy>.md`, plus [README.md](../README.md) and [MODULES.md](MODULES.md) if packaging changes.
 4. Update the affected strategy guide under `DOCUMENTATION/` and the package table in `DOCUMENTATION/index.md`.
 5. [physical-units.md](physical-units.md) when `DimenPhysicalUnits` or `code.units` behavior changes.
