@@ -64,7 +64,7 @@ object DimenPhysicalUnits {
     fun toDpFromInch(inch: Float, appContext: AppDimensContext?): Float {
         val density = appContext?.density ?: 1f
         val xdpi = appContext?.xdpi ?: 160f
-        return inch * xdpi / density
+        return inch * xdpi / density // xdpi is already pixels per inch
     }
 
     /**

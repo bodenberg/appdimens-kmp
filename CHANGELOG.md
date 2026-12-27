@@ -23,12 +23,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
-- **Inches were 25.4 times too small** in `appdimens-kmp-units`: `1.inch`, `toInch`, `toDpFromInch`, `toPxFromInch`, `toSpFromInch` and the radius helpers with `UnitType.INCH`. One inch is now 160 dp on a 160 dpi screen, as on Android.
+- **Inches were 25.4 times too small.** `toDpFromInch`, `toPxFromInch`, `toSpFromInch`, `toInch`, `.inch` and the radius in inches divided by 25.4 although `xdpi` already is pixels per inch. `1f.inch` on a 160 dpi screen is now 160 dp, as on Android, not 6.3.
+- **Auto-resize steps no longer drift.** Each step is `min + i × step` instead of a running `Float` sum, which moved the last candidates of long ranges.
+- **Custom strategies:** formulas and JSON documents nested without end are refused with the normal error (more than 64 levels, or 300 operators in a formula). They crashed the app with a `StackOverflowError`.
+- **Web: `defaultPlatformContext()` no longer divides the window by `devicePixelRatio`.** `innerWidth` is already in CSS px (dp), so a 390 px wide window on a 3x screen was read as 130 dp. Only code outside `AppDimensProvider` was affected.
 
 ---
 
 ### CI
 
+- **Shared conformance cases.** `conformance/` answers the 15,347 cases of the AppDimens family with this library's sources, on the JVM and on Kotlin/JS; `./conformance/run.sh` runs them and `verify-full` has a job for it.
 - **`verify-apple` removed.** `verify-full` already compiles and tests every module on macOS, so each change asked for two Macs to do the same work; macOS runners are scarce and jobs were cancelled while waiting.
 - **Downloads are steadier.** Gradle reads Google's mirror of Maven Central first and waits longer when a repository answers 429.
 - **`verify-full` replaces `verify-linux`.** The single `check` job (40+ min, OOM / "log was not found" on ubuntu-latest) became a matrix of parallel jobs covering every module: JVM tests, Android host tests plus the app build, JS (Node), Wasm (Chrome), Linux x64 tests plus Linux arm64 / Windows compiles, and Apple tests (iOS Simulator + macOS) plus the iOS device compile. Each job uploads its test reports when it fails.
