@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/bodenberg/appdimens-kmp/releases" title="Releases">
-    <img src="https://img.shields.io/badge/version-3.2.0-blue.svg" alt="Version 3.2.0">
+    <img src="https://img.shields.io/badge/version-3.3.0-blue.svg" alt="Version 3.3.0">
   </a>
   &nbsp;
   <a href="LICENSE" title="Apache License 2.0">
@@ -66,7 +66,7 @@ Write values like `16.sdp` and the library scales them from the current window *
 
 ---
 
-## Supported platforms (3.2.0)
+## Supported platforms (3.3.0)
 
 | Target | Compose API | `code` API | Notes |
 |--------|:---:|:---:|-------|
@@ -91,15 +91,15 @@ Every platform shares the **same Kotlin API**, the same **cache** and the same *
 
 ---
 
-## Installation (v3.2.0)
+## Installation (v3.3.0)
 
-**3.2.0** keeps the modular packaging: the library ships as a **principal** artifact (`common` + `core` + **scaled** + **plain**) plus optional strategy modules. Kotlin packages and imports are unchanged.
+**3.3.0** keeps the modular packaging: the library ships as a **principal** artifact (`common` + `core` + **scaled** + **plain**) plus optional strategy modules. Kotlin packages and imports are unchanged.
 
 ### With BOM (common to all platforms)
 
 ```kotlin
 // commonMain.dependencies (or the platform source set you target)
-implementation(platform("io.github.bodenberg:appdimens-kmp-bom:3.2.0"))
+implementation(platform("io.github.bodenberg:appdimens-kmp-bom:3.3.0"))
 
 implementation("io.github.bodenberg:appdimens-kmp")
 
@@ -116,8 +116,8 @@ implementation("io.github.bodenberg:appdimens-kmp-logarithmic")
 implementation("io.github.bodenberg:appdimens-kmp-perimeter")
 implementation("io.github.bodenberg:appdimens-kmp-resize")
 implementation("io.github.bodenberg:appdimens-kmp-units")
-// your own strategies (see below); not on Maven Central yet, it comes with the next release
-// implementation("io.github.bodenberg:appdimens-kmp-custom")
+// your own strategies (see below)
+implementation("io.github.bodenberg:appdimens-kmp-custom")
 ```
 
 ### Missing strategy module
@@ -125,7 +125,7 @@ implementation("io.github.bodenberg:appdimens-kmp-units")
 If you import `com.appdimens.kmp.compose.<strategy>` (or `code.<strategy>`) without adding the matching artifact, the Gradle check `checkAppDimensModules` fails with a line such as:
 
 ```text
-Missing AppDimens module for import …percent… — add: implementation("io.github.bodenberg:appdimens-kmp-percent:3.2.0")
+Missing AppDimens module for import …percent… — add: implementation("io.github.bodenberg:appdimens-kmp-percent:3.3.0")
 ```
 
 Runtime helper: `com.appdimens.kmp.core.MissingModule` (package → Maven coordinate). Version comes from the `appdimens.version` Gradle property.
@@ -133,9 +133,9 @@ Runtime helper: `com.appdimens.kmp.core.MissingModule` (package → Maven coordi
 ### Without BOM
 
 ```kotlin
-implementation("io.github.bodenberg:appdimens-kmp:3.2.0")
-implementation("io.github.bodenberg:appdimens-kmp-percent:3.2.0")
-// same satellites as above, each with :3.2.0
+implementation("io.github.bodenberg:appdimens-kmp:3.3.0")
+implementation("io.github.bodenberg:appdimens-kmp-percent:3.3.0")
+// same satellites as above, each with :3.3.0
 ```
 
 ### Artifact matrix
@@ -389,7 +389,7 @@ Other strategies (**percent**, **power**, **fluid**, **auto**, **diagonal**, **f
 | Resource | Use for |
 |----------|---------|
 | [DOCUMENTATION/README.md](DOCUMENTATION/README.md) | Per-strategy explanations |
-| [DOCUMENTATION/MODULES.md](DOCUMENTATION/MODULES.md) | Gradle/Maven module graph (3.2.0) |
+| [DOCUMENTATION/MODULES.md](DOCUMENTATION/MODULES.md) | Gradle/Maven module graph (3.3.0) |
 | [COMPOSE-API-CONVENTIONS.md](DOCUMENTATION/COMPOSE-API-CONVENTIONS.md) | Every Compose property & facilitator (scaled catalog + prefix map) |
 | [DOCUMENTATION/index.md](DOCUMENTATION/index.md) | Package index |
 
@@ -417,7 +417,7 @@ Other strategies (**percent**, **power**, **fluid**, **auto**, **diagonal**, **f
 
 ---
 
-## Highlights (3.2.0)
+## Highlights (3.3.0)
 
 - Code-only scaling (no XML dimen grids) · **SDP / HDP / WDP** + **14** scaling modes  \
 - **Aspect ratio** & **multi-window** flags · **Inverters** & **facilitators** · **Foldable** awareness on Android via WindowManager  \
@@ -448,6 +448,15 @@ Other strategies (**percent**, **power**, **fluid**, **auto**, **diagonal**, **f
 | **DimenMetrics eager computation** | `normalizedAspectRatio` / `logNormalizedAspectRatio` are plain `val` — no hidden `synchronized` probe in the SDPA fast lane. |
 | **R8 pre-shrink for all AARs** | All 14 library modules ship R8-optimized bytecode (`optimization { minify = true }` + `-optimizationpasses 10` + `-allowaccessmodification`), mirroring the Android release builds. |
 | **BenchLab KMP** | Competitor benchmark (Dynamic vs SDPS vs Lib #2) that runs on Android, JVM, iOS, macOS and the browser. |
+
+### What's New in 3.3.0
+
+| Change | Description |
+|--------|-------------|
+| **Inches are right** | `1f.inch` on a 160 dpi screen is 160 dp, as on Android. It was 25.4 times too small |
+| **Resize without drift** | Each candidate is `min + i × step`, so long ranges no longer gain or lose a step |
+| **Web outside `AppDimensProvider`** | `defaultPlatformContext()` no longer divides the window by `devicePixelRatio` |
+| **Custom strategies** | The new module above. Update all modules together: it needs the core of the same version |
 
 ### What's New in 3.2.0 (audit fixes + full target matrix)
 

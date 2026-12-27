@@ -1,4 +1,4 @@
-# AppDimens Dynamic KMP — Gradle / Maven modules (3.2.0)
+# AppDimens Dynamic KMP — Gradle / Maven modules (3.3.0)
 
 ## Module graph
 
@@ -53,18 +53,18 @@ Every library module (`:library` and all satellites) compiles for:
 | `appdimens-kmp-custom` | `custom` (code and text formulas, DSL, JSON, presets, engine — `commonMain`) + `code.custom` + `compose.custom` — see [custom.md](custom.md) and [custom/](custom/README.md) |
 | `appdimens-kmp-bom` | Version constraints for the set above (`java-platform`) |
 
-All published coordinates share `appdimens.version` in `gradle.properties` (**3.2.0**).
+All published coordinates share `appdimens.version` in `gradle.properties` (**3.3.0**).
 
 ## Installation
 
 ```kotlin
 // commonMain.dependencies (or the platform source set you target)
-implementation(platform("io.github.bodenberg:appdimens-kmp-bom:3.2.0"))
+implementation(platform("io.github.bodenberg:appdimens-kmp-bom:3.3.0"))
 implementation("io.github.bodenberg:appdimens-kmp")
 implementation("io.github.bodenberg:appdimens-kmp-percent")
 ```
 
-Without the BOM, pin the same version on each coordinate. See [README — Installation](../README.md#installation-v320).
+Without the BOM, pin the same version on each coordinate. See [README — Installation](../README.md#installation-v330).
 
 ## Core layout
 

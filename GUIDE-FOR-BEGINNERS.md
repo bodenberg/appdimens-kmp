@@ -6,17 +6,17 @@ You write **once** and your code automatically adapts to any device — **phone,
 
 ---
 
-## Installation (v3.2.0)
+## Installation (v3.3.0)
 
 ```kotlin
 // commonMain.dependencies (or the platform source set you target)
-implementation(platform("io.github.bodenberg:appdimens-kmp-bom:3.2.0"))
+implementation(platform("io.github.bodenberg:appdimens-kmp-bom:3.3.0"))
 implementation("io.github.bodenberg:appdimens-kmp")
 implementation("io.github.bodenberg:appdimens-kmp-percent")
 implementation("io.github.bodenberg:appdimens-kmp-resize")
 ```
 
-Without the BOM, pin `:3.2.0` on each coordinate. Details: [README](./README.md) · [MODULES.md](./DOCUMENTATION/MODULES.md).
+Without the BOM, pin `:3.3.0` on each coordinate. Details: [README](./README.md) · [MODULES.md](./DOCUMENTATION/MODULES.md).
 
 | Strategy in this guide | Maven module |
 |------------------------|--------------|
@@ -622,7 +622,7 @@ val padding = 16.scaledDp()
 
 **Idea:** When none of the strategies above feels right, describe the scaling yourself: the design frame you drew on, how fast sizes grow and the limits. You can also say "on tablets, do this instead".
 
-Add `implementation("io.github.bodenberg:appdimens-kmp-custom")` (new: not on Maven Central yet, it comes with the next release), then:
+Add `implementation("io.github.bodenberg:appdimens-kmp-custom")`, then:
 
 ```kotlin
 import com.appdimens.kmp.custom.*

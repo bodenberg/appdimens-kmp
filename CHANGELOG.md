@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
-## Latest — in production (`main`)
+## [3.3.0] — not published yet
 
 ### Added
 
@@ -108,6 +108,7 @@ First stable Kotlin Multiplatform release.
 - **BenchLab KMP** — competitor benchmark (Dynamic vs SDPS vs Lib #2) that runs on Android, JVM, iOS, macOS and the browser.
 - **BOM** — `appdimens-kmp-bom` version alignment for multi-module consumers.
 
+[3.3.0]: https://github.com/bodenberg/appdimens-kmp/releases/tag/3.3.0
 [3.2.0]: https://github.com/bodenberg/appdimens-kmp/releases/tag/3.2.0
 [1.0.1]: https://github.com/bodenberg/appdimens-kmp/releases/tag/1.0.1
 [1.0.0]: https://github.com/bodenberg/appdimens-kmp/releases/tag/1.0.0

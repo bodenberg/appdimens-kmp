@@ -5,11 +5,11 @@ description: Use this skill for any Kotlin Multiplatform responsive layout or sc
 
 # AppDimens KMP — project workflow
 
-**Library (3.2.0):** `appdimens-kmp` (scaled + core), `appdimens-kmp-<strategy>`, BOM `appdimens-kmp-bom`. Packages use the **`com.appdimens.kmp.*`** root (this is the Kotlin Multiplatform library — the Android-only predecessor used `com.appdimens.dynamic.*`; do not mix them). See [MODULES.md](../DOCUMENTATION/MODULES.md).
+**Library (3.3.0):** `appdimens-kmp` (scaled + core), `appdimens-kmp-<strategy>`, BOM `appdimens-kmp-bom`. Packages use the **`com.appdimens.kmp.*`** root (this is the Kotlin Multiplatform library — the Android-only predecessor used `com.appdimens.dynamic.*`; do not mix them). See [MODULES.md](../DOCUMENTATION/MODULES.md).
 
 **Platforms:** Android (min SDK 24) · JVM desktop · iOS (`iosArm64`/`iosSimulatorArm64`) · macOS (`macosArm64`) · Web (Kotlin/JS + wasmJs) · Linux (`linuxX64`/`linuxArm64`) · Windows (`mingwX64`). One API for all of them (Linux/Windows expose the `code` API only).
 
-**Install:** `platform("io.github.bodenberg:appdimens-kmp-bom:3.2.0")` then the modules you need. Kotlin imports are `com.appdimens.kmp.*`.
+**Install:** `platform("io.github.bodenberg:appdimens-kmp-bom:3.3.0")` then the modules you need. Kotlin imports are `com.appdimens.kmp.*`.
 
 On release bumps, update version URLs in this file, `library-map.md`, and `reference.md` together.
 
@@ -20,6 +20,10 @@ On release bumps, update version URLs in this file, `library-map.md`, and `refer
 - Free-form formulas: `curve = expression("pow(ratio, 0.8) * (tablet ? 0.9 : 1)")` (factor) and `formula("base * pow(sw / 360, 0.7) + 2")` (per value) — text that also works in JSON (`"type": "expression"`, `"formula"`) and gives identical results on every platform. Variables: `sw width height shortSide longSide diagonal perimeter aspectRatio density fontScale`, flags `landscape portrait multiWindow phone tablet desktop tv watch car vr`, curve context `ratio axis ref refWidth refHeight`, value context `base scaled factor`.
 - Presets `CustomPresets.{TABLET_FRIENDLY, COMPACT_FIRST, TV_SAFE, WEARABLE, GAME_HUD, READABLE_TEXT}`. Built-ins as parents: `BuiltInStrategies.{SCALED, POWER, LOGARITHMIC, INTERPOLATED, DIAGONAL, PERIMETER, FIXED}.extend(id) { … }`.
 - Core: `CalcType.CUSTOM` + `DimenCache.buildCustomKey` (the strategy id lives in the key, so strategies never alias). Factor-only strategies cost one multiply.
+
+**What's New in 3.3.0:**
+- Module `appdimens-kmp-custom` (above). All modules must have the same version.
+- Fixed: inches (`toDpFromInch`, `.inch`) were 25.4 times too small; on the web, `defaultPlatformContext()` divided the window by `devicePixelRatio`.
 
 **What's New in 1.0.0 (KMP port):**
 - Full Kotlin Multiplatform port — same packages/API/math on Android, JVM, iOS, macOS and wasmJs
@@ -45,7 +49,7 @@ On release bumps, update version URLs in this file, `library-map.md`, and `refer
 - CI restored — `verify-linux` + `verify-apple` gates (Apple gate no longer references the nonexistent `linkDebugFrameworkIosSimulatorArm64` task); wrapper `distributionSha256Sum` pinned; Compose dev repo removed
 - Compose Multiplatform version independence: `org.jetbrains.compose.*` (runtime, ui, foundation, material3) is declared `compileOnly` in the `appdimens.kmp-library` convention plugin. The library compiles against the pinned Compose Multiplatform version but never ships or pins it; the consumer's Compose Multiplatform is the single runtime on every target (Android, JVM, iOS, macOS, Web), so there is no version skew and no "class/function not found" regardless of the Compose Multiplatform version the app chooses.
 
-**Authoritative docs (repo root, Git ref `3.2.0`):**
+**Authoritative docs (repo root, Git ref `3.3.0`):**
 - [README.md](../README.md) — install, `AppDimensProvider`, `DimenCache` (snapshot-partitioned; event-driven config watcher; specialized kernels), platform table
 - [DOCUMENTATION/MODULES.md](../DOCUMENTATION/MODULES.md) — Maven/Gradle graph (principal vs satellites) + target table
 - [DOCUMENTATION/README.md](../DOCUMENTATION/README.md) — all strategies, decision flow
