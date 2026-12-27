@@ -1,4 +1,9 @@
 // Top-level build file for AppDimens KMP.
+buildscript {
+    // Before the plugins, so that it reaches what they bring.
+    apply(from = "gradle/patched-tools.gradle")
+}
+
 plugins {
     alias(libs.plugins.android.kmp.library) apply false
     alias(libs.plugins.kotlin.multiplatform) apply false
