@@ -32,7 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### CI
 
-- **Shared conformance cases.** `conformance/` answers the 15,347 cases of the AppDimens family with this library's sources, on the JVM and on Kotlin/JS; `./conformance/run.sh` runs them and `verify-full` has a job for it.
+- **Shared conformance cases.** `conformance/` answers the 15,360 cases of the AppDimens family with this library's sources, on the JVM and on Kotlin/JS; `./conformance/run.sh` runs them and `verify-full` has a job for it.
 - **`verify-apple` removed.** `verify-full` already compiles and tests every module on macOS, so each change asked for two Macs to do the same work; macOS runners are scarce and jobs were cancelled while waiting.
 - **Downloads are steadier.** Gradle reads Google's mirror of Maven Central first and waits longer when a repository answers 429.
 - **`verify-full` replaces `verify-linux`.** The single `check` job (40+ min, OOM / "log was not found" on ubuntu-latest) became a matrix of parallel jobs covering every module: JVM tests, Android host tests plus the app build, JS (Node), Wasm (Chrome), Linux x64 tests plus Linux arm64 / Windows compiles, and Apple tests (iOS Simulator + macOS) plus the iOS device compile. Each job uploads its test reports when it fails.
