@@ -8,6 +8,8 @@ implementation(platform("io.github.bodenberg:appdimens-kmp-bom:<version>"))
 implementation("io.github.bodenberg:appdimens-kmp-custom")
 ```
 
+> New module: it is not on Maven Central yet and comes with the next release. Until then, run `./gradlew publishToMavenLocal -Pappdimens.version=3.3.0-SNAPSHOT` in this repository (a `-SNAPSHOT` version needs no signing key), use that version and add `mavenLocal()` to your repositories.
+
 ```kotlin
 import com.appdimens.kmp.custom.*            // strategies (every target)
 import com.appdimens.kmp.compose.custom.*    // Compose Multiplatform: 16.cdp(…), 14.csp(…)

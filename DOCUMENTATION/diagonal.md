@@ -1,7 +1,7 @@
 # Diagonal strategy (`compose.diagonal` / `code.diagonal`)
 
 **Artifact:** `io.github.bodenberg:appdimens-kmp-diagonal:3.2.0` (`:library-diagonal`)
-See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v101)
+See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v320)
 
 **Same API surface as scaled** with prefixes `dgsdp` / `dghdp` / `dgwdp` / `dgssp` / … — see [COMPOSE-API-CONVENTIONS.md §3](COMPOSE-API-CONVENTIONS.md#3-strategy-prefix-map-mirror-of-scaled).
 

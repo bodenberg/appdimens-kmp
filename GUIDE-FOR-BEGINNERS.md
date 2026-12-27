@@ -118,7 +118,7 @@ Up to 480 dp:
   Same as SCALED
 
 Above 480 dp:
-  Result = (480/300) × Value + 0.4 × ln(1 + (Size - 480) / 300)
+  Result = Value × (480/300 + 0.4 × ln(1 + (Size - 480) / 300))
 ```
 
 **What it means:**
@@ -441,7 +441,7 @@ There are helpers in **`com.appdimens.kmp.code.units`** for non-Compose code. Fu
 | -------- | ----------------------- |
 | *(none)* | Default                 |
 | `a`      | Aspect ratio adjustment |
-| `i`      | Ignore split-screen     |
+| `i`      | Plain value (no scaling) in split-screen |
 | `ia`     | Both                    |
 
 ---
@@ -622,7 +622,7 @@ val padding = 16.scaledDp()
 
 **Idea:** When none of the strategies above feels right, describe the scaling yourself: the design frame you drew on, how fast sizes grow and the limits. You can also say "on tablets, do this instead".
 
-Add `implementation("io.github.bodenberg:appdimens-kmp-custom")`, then:
+Add `implementation("io.github.bodenberg:appdimens-kmp-custom")` (new: not on Maven Central yet, it comes with the next release), then:
 
 ```kotlin
 import com.appdimens.kmp.custom.*

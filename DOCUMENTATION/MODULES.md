@@ -64,7 +64,7 @@ implementation("io.github.bodenberg:appdimens-kmp")
 implementation("io.github.bodenberg:appdimens-kmp-percent")
 ```
 
-Without the BOM, pin the same version on each coordinate. See [README — Installation](../README.md#installation-v101).
+Without the BOM, pin the same version on each coordinate. See [README — Installation](../README.md#installation-v320).
 
 ## Core layout
 
