@@ -6,6 +6,7 @@ package com.appdimens.kmp.core
 
 import com.appdimens.kmp.common.UiModeType
 import kotlinx.browser.window
+import kotlin.math.roundToInt
 
 /**
  * EN Web implementation of [AppDimensContext], backed by the browser viewport
@@ -29,18 +30,18 @@ internal class WebAppDimensContext(
  * PT Constrói o handle padrão da web a partir do viewport atual.
  */
 actual fun defaultPlatformContext(): AppDimensContext? {
-    val widthPx = window.innerWidth.toDouble()
-    val heightPx = window.innerHeight.toDouble()
-    if (widthPx <= 0.0 || heightPx <= 0.0) return null
+    // EN innerWidth/innerHeight are CSS px, which already are dp: devicePixelRatio is only the density.
+    // PT innerWidth/innerHeight são px CSS, que já são dp: devicePixelRatio é só a densidade.
+    val widthDp = window.innerWidth
+    val heightDp = window.innerHeight
+    if (widthDp <= 0 || heightDp <= 0) return null
     val rawRatio = window.devicePixelRatio.toDouble()
     val ratio = if (rawRatio.isFinite() && rawRatio > 0.0) rawRatio else 1.0
-    val widthDp = (widthPx / ratio).toInt()
-    val heightDp = (heightPx / ratio).toInt()
     val screen = ScreenConfiguration(
         screenWidthDp = widthDp,
         screenHeightDp = heightDp,
         smallestScreenWidthDp = minOf(widthDp, heightDp),
-        densityDpi = (ratio * 160.0).toInt(),
+        densityDpi = (ratio * 160.0).roundToInt(),
         fontScale = 1f,
         orientation = if (widthDp >= heightDp) ScreenConfiguration.ORIENTATION_LANDSCAPE else ScreenConfiguration.ORIENTATION_PORTRAIT,
         uiMode = 1,

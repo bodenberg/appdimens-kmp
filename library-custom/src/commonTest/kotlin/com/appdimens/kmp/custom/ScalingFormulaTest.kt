@@ -164,4 +164,18 @@ class ScalingFormulaTest {
         assertTrue(scalingFormula("base * 2").explain(phone).endsWith(" then Formula(base * 2)"))
         assertTrue(scalingFormula { base }.explain(phone).endsWith(" then transform"))
     }
+
+    @Test
+    fun deepNesting_isAnErrorAndNotAStackOverflow() {
+        assertEquals(16f, scalingFormula("(".repeat(50) + "base" + ")".repeat(50)).resolve(phone).scale(16f))
+        assertEquals(216f, scalingFormula("base" + " + 1".repeat(200)).resolve(phone).scale(16f))
+        val refused = listOf(
+            "(".repeat(20_000) + "base" + ")".repeat(20_000), "-".repeat(20_000) + "base", "base" + " + 1".repeat(20_000),
+            "1 ? ".repeat(20_000) + "base", "1 ^ ".repeat(20_000) + "base",
+        )
+        for (formula in refused) assertFailsWith<IllegalArgumentException> { ScalingExpression.parse(formula) }
+        assertFailsWith<IllegalArgumentException> {
+            ScalingStrategies.loadJson("""{"id":"s","notes":""" + "[".repeat(20_000) + "]".repeat(20_000) + "}")
+        }
+    }
 }

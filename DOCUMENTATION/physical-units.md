@@ -11,7 +11,7 @@ Conversion of **real-world** measures (millimeters, centimeters, inches) using t
 
 - **`toMm(mm, appContext?)`**: mm × xdpi ÷ 25.4 ÷ **density** → **dp** as `Float`; cached in **`DimenCache`** (`CalcType.UNITIES`).
 - **`toCm(cm, appContext?)`**: `cm × 10` through the same mm path → **dp** `Float` (cached like `toMm`).
-- **`toInch(inches, appContext?)`**: inches × xdpi ÷ 25.4 ÷ **density** → **dp** `Float` (cached like `toMm`).
+- **`toInch(inches, appContext?)`**: inches × xdpi ÷ **density** → **dp** `Float` (cached like `toMm`).
 - **Composable** `Float` / `Int` **`.mm`**, **`.cm`**, **`.inch`**: resolve the window handle via `localAppDimensContext()` and return a **`Float` in dp-equivalent units** (not layout pixels). For Compose layout, use **`.dp`** on the result, e.g. `10f.mm.dp`.
 
 Pure helpers (`convertMmToCm`, `inchToMm`, …) are **math-only** between unit labels and need no context.
