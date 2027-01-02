@@ -205,9 +205,9 @@ fun Number.iwdpMode(
  */
 internal fun getQualifierValue(qualifier: DpQualifier, configuration: ScreenConfiguration): Float {
     return when (qualifier) {
-        DpQualifier.SMALL_WIDTH -> configuration.smallestScreenWidthDp.toFloat()
-        DpQualifier.HEIGHT -> configuration.screenHeightDp.toFloat()
-        DpQualifier.WIDTH -> configuration.screenWidthDp.toFloat()
+        DpQualifier.SMALL_WIDTH -> configuration.smallestWidthDp
+        DpQualifier.HEIGHT -> configuration.heightDp
+        DpQualifier.WIDTH -> configuration.widthDp
     }
 }
 
@@ -230,7 +230,7 @@ private fun Number.fastInterpolatedPx(context: AppDimensContext, qualifier: DpQu
         val out = if (qualifier == DpQualifier.SMALL_WIDTH) {
             base * m.interpolatedScale
         } else {
-            val dim = if (qualifier == DpQualifier.WIDTH) m.screenWidthDp.toFloat() else m.screenHeightDp.toFloat()
+            val dim = if (qualifier == DpQualifier.WIDTH) m.widthDp else m.heightDp
             val linear = base * dim * DimenCache.INV_BASE_RATIO
             base + (linear - base) * 0.5f
         }

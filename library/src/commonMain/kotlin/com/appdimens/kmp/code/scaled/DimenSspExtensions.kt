@@ -680,9 +680,9 @@ private fun calculateScaledSp(
         } else {
             // Need to determine specific screen dimension for other qualifiers
             val screenDimension = when (actualQualifier) {
-                DpQualifier.HEIGHT -> configuration.screenHeightDp.toFloat()
-                DpQualifier.WIDTH -> configuration.screenWidthDp.toFloat()
-                else -> configuration.smallestScreenWidthDp.toFloat()
+                DpQualifier.HEIGHT -> configuration.heightDp
+                DpQualifier.WIDTH -> configuration.widthDp
+                else -> configuration.smallestWidthDp
             }
             // Fallback to manual scaling if not using the primary global SW qualifier
             val scale = screenDimension * DimenCache.INV_BASE_RATIO

@@ -206,9 +206,9 @@ fun Number.pwwdpMode(
  */
 internal fun getQualifierValue(qualifier: DpQualifier, configuration: ScreenConfiguration): Float {
     return when (qualifier) {
-        DpQualifier.SMALL_WIDTH -> configuration.smallestScreenWidthDp.toFloat()
-        DpQualifier.HEIGHT -> configuration.screenHeightDp.toFloat()
-        DpQualifier.WIDTH -> configuration.screenWidthDp.toFloat()
+        DpQualifier.SMALL_WIDTH -> configuration.smallestWidthDp
+        DpQualifier.HEIGHT -> configuration.heightDp
+        DpQualifier.WIDTH -> configuration.widthDp
     }
 }
 
@@ -231,7 +231,7 @@ private fun Number.fastPowerPx(context: AppDimensContext, qualifier: DpQualifier
         val out = if (qualifier == DpQualifier.SMALL_WIDTH) {
             base * m.powerScale
         } else {
-            val dim = if (qualifier == DpQualifier.WIDTH) m.screenWidthDp.toFloat() else m.screenHeightDp.toFloat()
+            val dim = if (qualifier == DpQualifier.WIDTH) m.widthDp else m.heightDp
             base * (dim / DesignScaleConstants.BASE_WIDTH_DP).toDouble().pow(0.75).toFloat()
         }
         return if (applyAspectRatio) out * m.defaultAspectRatioMultiplier * m.density else out * m.density

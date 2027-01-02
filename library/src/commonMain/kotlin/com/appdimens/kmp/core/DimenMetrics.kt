@@ -27,21 +27,27 @@ data class DimenMetrics(
     val orientation: Int,
     val uiMode: Int,
     val isInMultiWindowMode: Boolean,
+    val exactWidthDp: Float = screenWidthDp.toFloat(),
+    val exactHeightDp: Float = screenHeightDp.toFloat(),
+    val exactSmallestWidthDp: Float = smallestScreenWidthDp.toFloat(),
 ) {
+    /** Current window size in dp, with its fraction. */
+    val widthDp: Float = exactOr(exactWidthDp, screenWidthDp)
+    val heightDp: Float = exactOr(exactHeightDp, screenHeightDp)
+
     /** The configured font scale, normalized to a safe value for malformed configurations. */
     val fontScale: Float = Float.fromBits(fontScaleBits).takeIf { it.isFinite() && it > 0f } ?: 1f
 
     /** Current window bounds in dp, not physical-display bounds. */
-    val minDimensionDp: Float = minOf(screenWidthDp, screenHeightDp).coerceAtLeast(0).toFloat()
-    val maxDimensionDp: Float = maxOf(screenWidthDp, screenHeightDp).coerceAtLeast(0).toFloat()
+    val minDimensionDp: Float = minOf(widthDp, heightDp).coerceAtLeast(0f)
+    val maxDimensionDp: Float = maxOf(widthDp, heightDp).coerceAtLeast(0f)
 
     /**
      * Keeps the historical `sw` contract when the platform provides it, while remaining
      * well-defined for synthetic/test configurations where it is undefined.
      */
-    val smallestWidthDp: Float = smallestScreenWidthDp
-        .takeIf { it > 0 }
-        ?.toFloat()
+    val smallestWidthDp: Float = exactOr(exactSmallestWidthDp, smallestScreenWidthDp)
+        .takeIf { it > 0f }
         ?: minDimensionDp.takeIf { it > 0f }
         ?: DesignScaleConstants.BASE_WIDTH_DP
 
@@ -51,13 +57,13 @@ data class DimenMetrics(
     /**
      * EN Precomputed WIDTH/HEIGHT factors: the hot lane pays one `iget` instead of an
      *    int → float conversion plus a multiply on every resolution. Values are
-     *    bit-identical to `screenWidthDp * INV_BASE_RATIO` / `screenHeightDp * INV_BASE_RATIO`.
+     *    bit-identical to `widthDp * INV_BASE_RATIO` / `heightDp * INV_BASE_RATIO`.
      */
     @PublishedApi
-    internal val screenWidthFactor: Float = screenWidthDp * DimenCache.INV_BASE_RATIO
+    internal val screenWidthFactor: Float = widthDp * DimenCache.INV_BASE_RATIO
 
     @PublishedApi
-    internal val screenHeightFactor: Float = screenHeightDp * DimenCache.INV_BASE_RATIO
+    internal val screenHeightFactor: Float = heightDp * DimenCache.INV_BASE_RATIO
 
     /**
      * EN Plain `val` (not `lazy`): every real snapshot reads [defaultAspectRatioMultiplier]

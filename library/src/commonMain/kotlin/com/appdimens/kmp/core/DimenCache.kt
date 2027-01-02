@@ -506,6 +506,9 @@ object DimenCache {
         metrics.screenWidthDp == configuration.screenWidthDp &&
             metrics.screenHeightDp == configuration.screenHeightDp &&
             metrics.smallestScreenWidthDp == configuration.smallestScreenWidthDp &&
+            metrics.exactWidthDp == configuration.exactWidthDp &&
+            metrics.exactHeightDp == configuration.exactHeightDp &&
+            metrics.exactSmallestWidthDp == configuration.exactSmallestWidthDp &&
             metrics.densityDpi == configuration.densityDpi &&
             metrics.fontScaleBits == configuration.fontScale.toRawBits() &&
             metrics.orientation == configuration.orientation &&
