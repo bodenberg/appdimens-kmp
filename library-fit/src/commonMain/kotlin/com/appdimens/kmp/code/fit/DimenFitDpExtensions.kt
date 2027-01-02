@@ -204,9 +204,9 @@ fun Number.ftwdpMode(
  */
 internal fun getQualifierValue(qualifier: DpQualifier, configuration: ScreenConfiguration): Float {
     return when (qualifier) {
-        DpQualifier.SMALL_WIDTH -> configuration.smallestScreenWidthDp.toFloat()
-        DpQualifier.HEIGHT -> configuration.screenHeightDp.toFloat()
-        DpQualifier.WIDTH -> configuration.screenWidthDp.toFloat()
+        DpQualifier.SMALL_WIDTH -> configuration.smallestWidthDp
+        DpQualifier.HEIGHT -> configuration.heightDp
+        DpQualifier.WIDTH -> configuration.widthDp
     }
 }
 

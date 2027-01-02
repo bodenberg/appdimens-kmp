@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Latest — in production (`main`)
 
+### Changed — results change slightly outside Android
+
+- **The window keeps its fraction.** On desktop, iOS, macOS and the web, a window of 411.43 dp was read as 411 dp; now every calculation uses 411.43, as the
+  [shared specification](https://github.com/bodenberg/appdimens/blob/main/conformance/SPEC.md#1-inputs) asks. Sizes move by up to 1/300 of the value (0.05 dp in `16.sdp`), and `100.spaceW` fills the window without
+  a gap of up to 1 dp. Android gives whole dp, so nothing changes there.
+- `ScreenConfiguration` and `DimenMetrics` have new fields `widthDp`, `heightDp` and `smallestWidthDp` (`Float`). `screenWidthDp`, `screenHeightDp` and `smallestScreenWidthDp` are still `Int`.
+  Build the snapshot of a live window with `ScreenConfiguration.ofWindow(widthDp, heightDp, densityDpi)`.
+- The density of the window is rounded to the nearest dpi instead of cut, as on the other platforms.
+
 ### Added
 
 - **Custom scaling strategies — new module `appdimens-kmp-custom`** (`:library-custom`, pure `commonMain`).
@@ -32,7 +41,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### CI
 
-- **Shared conformance cases.** `conformance/` answers the 15,360 cases of the AppDimens family with this library's sources, on the JVM and on Kotlin/JS; `./conformance/run.sh` runs them and `verify-full` has a job for it.
+- **Shared conformance cases.** `conformance/` answers the 15,976 cases of the AppDimens family with this library's sources, on the JVM and on Kotlin/JS; `./conformance/run.sh` runs them and `verify-full` has a job for it.
 - **`verify-apple` removed.** `verify-full` already compiles and tests every module on macOS, so each change asked for two Macs to do the same work; macOS runners are scarce and jobs were cancelled while waiting.
 - **Downloads are steadier.** Gradle reads Google's mirror of Maven Central first and waits longer when a repository answers 429.
 - **`verify-full` replaces `verify-linux`.** The single `check` job (40+ min, OOM / "log was not found" on ubuntu-latest) became a matrix of parallel jobs covering every module: JVM tests, Android host tests plus the app build, JS (Node), Wasm (Chrome), Linux x64 tests plus Linux arm64 / Windows compiles, and Apple tests (iOS Simulator + macOS) plus the iOS device compile. Each job uploads its test reports when it fails.

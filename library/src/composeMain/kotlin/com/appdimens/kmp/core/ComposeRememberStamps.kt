@@ -31,7 +31,18 @@ private fun packLayoutFields(configuration: ScreenConfiguration): Long {
     val w = configuration.screenWidthDp.toLong() and 0xFFFFFL
     val h = configuration.screenHeightDp.toLong() and 0xFFFFFL
     val o = configuration.orientation.toLong() and 0xFL
-    return (o shl 60) or (sw shl 40) or (w shl 20) or h
+    return ((o shl 60) or (sw shl 40) or (w shl 20) or h) xor mixFractions(configuration)
+}
+
+/**
+ * EN Spreads the fractions of the window size over the word; 0 for whole sizes, whose stamp stays as it was.
+ * PT Espalha as frações do tamanho da janela na palavra; 0 para tamanhos inteiros.
+ */
+private fun mixFractions(c: ScreenConfiguration): Long {
+    val sw = (c.smallestWidthDp - c.smallestScreenWidthDp).toRawBits().toLong()
+    val w = (c.widthDp - c.screenWidthDp).toRawBits().toLong()
+    val h = (c.heightDp - c.screenHeightDp).toRawBits().toLong()
+    return ((sw * 31 + w) * 31 + h) * -0x61c8864680b583ebL
 }
 
 /**

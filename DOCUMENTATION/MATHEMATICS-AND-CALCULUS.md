@@ -17,7 +17,7 @@ Consistent parameter inputs establish standard behavior across all dimension com
 |:---:|:---|
 | $$b$$ | Base scalar value provided by the application natively (usually constrained to standard dp or sp). |
 | $$d$$ | Effective target axis constraint (width vs height) validated post-rotation logic via `DimenCalculationPlumbing`. |
-| $$w, h$$ | `screenWidthDp` and `screenHeightDp` of the current window (not of the physical display). |
+| $$w, h$$ | `widthDp` and `heightDp` of the current window (not of the physical display), with their fraction. On Android they are whole: `screenWidthDp`, `screenHeightDp`. |
 | $$s_{min}, s_{max}$$ | Mathematical limits: Shorter/Longer boundary conditions in `dp` extracted universally. |
 | $$sw$$ | The `smallestScreenWidthDp` threshold in device orientation logic. |
 | $$\rho$$ | System Aspect Ratio: $$\rho = s_{max} / s_{min}$$ (Guarded against computational Zero). |

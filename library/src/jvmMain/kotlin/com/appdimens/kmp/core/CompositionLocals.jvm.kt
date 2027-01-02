@@ -9,6 +9,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalWindowInfo
 import com.appdimens.kmp.common.UiModeType
+import kotlin.math.roundToInt
 
 /**
  * EN Provider that computes and provides the [UiModeType], the coherent
@@ -71,17 +72,7 @@ internal fun windowInfoToScreenConfiguration(windowInfo: androidx.compose.ui.pla
     val wDp = windowInfo.containerDpSize.width.value
     val hDp = windowInfo.containerDpSize.height.value
     val density = if (wDp > 0f) wPx / wDp else 1f
-    val widthDp = wDp.toInt()
-    val heightDp = hDp.toInt()
-    return ScreenConfiguration(
-        screenWidthDp = widthDp,
-        screenHeightDp = heightDp,
-        smallestScreenWidthDp = minOf(widthDp, heightDp),
-        densityDpi = (density * 160f).toInt(),
-        fontScale = 1f,
-        orientation = if (widthDp >= heightDp) ScreenConfiguration.ORIENTATION_LANDSCAPE else ScreenConfiguration.ORIENTATION_PORTRAIT,
-        uiMode = 1,
-    )
+    return ScreenConfiguration.ofWindow(wDp, hDp, densityDpi = (density * 160f).roundToInt())
 }
 
 /**

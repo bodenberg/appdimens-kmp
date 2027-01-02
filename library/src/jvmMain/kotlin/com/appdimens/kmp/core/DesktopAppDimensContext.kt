@@ -36,17 +36,7 @@ actual fun defaultPlatformContext(): AppDimensContext? {
         val bounds = environment.maximumWindowBounds
         val dpi = Toolkit.getDefaultToolkit().screenResolution.takeIf { it > 0 } ?: 96
         val density = dpi / 160f
-        val widthDp = (bounds.width / density).toInt()
-        val heightDp = (bounds.height / density).toInt()
-        val screen = ScreenConfiguration(
-            screenWidthDp = widthDp,
-            screenHeightDp = heightDp,
-            smallestScreenWidthDp = minOf(widthDp, heightDp),
-            densityDpi = dpi,
-            fontScale = 1f,
-            orientation = if (widthDp >= heightDp) ScreenConfiguration.ORIENTATION_LANDSCAPE else ScreenConfiguration.ORIENTATION_PORTRAIT,
-            uiMode = 1,
-        )
+        val screen = ScreenConfiguration.ofWindow(bounds.width / density, bounds.height / density, densityDpi = dpi)
         DesktopAppDimensContext(screen, density, dpi.toFloat())
     } catch (_: Throwable) {
         null

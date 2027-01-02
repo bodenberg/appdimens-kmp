@@ -205,9 +205,9 @@ fun Number.logwdpMode(
  */
 internal fun getQualifierValue(qualifier: DpQualifier, configuration: ScreenConfiguration): Float {
     return when (qualifier) {
-        DpQualifier.SMALL_WIDTH -> configuration.smallestScreenWidthDp.toFloat()
-        DpQualifier.HEIGHT -> configuration.screenHeightDp.toFloat()
-        DpQualifier.WIDTH -> configuration.screenWidthDp.toFloat()
+        DpQualifier.SMALL_WIDTH -> configuration.smallestWidthDp
+        DpQualifier.HEIGHT -> configuration.heightDp
+        DpQualifier.WIDTH -> configuration.widthDp
     }
 }
 
@@ -230,7 +230,7 @@ private fun Number.fastLogarithmicPx(context: AppDimensContext, qualifier: DpQua
         val scale = if (qualifier == DpQualifier.SMALL_WIDTH) {
             m.logarithmicScale
         } else {
-            val dim = if (qualifier == DpQualifier.WIDTH) m.screenWidthDp.toFloat() else m.screenHeightDp.toFloat()
+            val dim = if (qualifier == DpQualifier.WIDTH) m.widthDp else m.heightDp
             val sens = 0.4f
             val inv = DimenCache.INV_BASE_RATIO
             if (dim > DesignScaleConstants.BASE_WIDTH_DP) {

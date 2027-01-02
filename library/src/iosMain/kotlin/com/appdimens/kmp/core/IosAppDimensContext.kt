@@ -9,6 +9,7 @@ import com.appdimens.kmp.common.UiModeType
 import platform.CoreGraphics.CGRectGetHeight
 import platform.CoreGraphics.CGRectGetWidth
 import platform.UIKit.UIScreen
+import kotlin.math.roundToInt
 
 /**
  * EN iOS implementation of [AppDimensContext], backed by `UIScreen.mainScreen`.
@@ -38,16 +39,10 @@ actual fun defaultPlatformContext(): AppDimensContext? {
     val heightPt = CGRectGetHeight(bounds)
     if (widthPt <= 0f || heightPt <= 0f) return null
     val scale = screen.scale.toFloat().takeIf { it > 0f } ?: 1f
-    val widthDp = widthPt.toInt()
-    val heightDp = heightPt.toInt()
-    val screenConfig = ScreenConfiguration(
-        screenWidthDp = widthDp,
-        screenHeightDp = heightDp,
-        smallestScreenWidthDp = minOf(widthDp, heightDp),
-        densityDpi = (scale * 160f).toInt(),
-        fontScale = 1f,
-        orientation = if (widthDp >= heightDp) ScreenConfiguration.ORIENTATION_LANDSCAPE else ScreenConfiguration.ORIENTATION_PORTRAIT,
-        uiMode = 1,
+    val screenConfig = ScreenConfiguration.ofWindow(
+        widthPt.toFloat(),
+        heightPt.toFloat(),
+        densityDpi = (scale * 160f).roundToInt(),
     )
     return IosAppDimensContext(screenConfig, scale, scale * 160f)
 }
