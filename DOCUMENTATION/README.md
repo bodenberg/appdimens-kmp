@@ -2,7 +2,7 @@
 
 This folder goes deeper into each **scaling strategy** in [AppDimens Dynamic](../README.md): what it is, the formula, how to import it, and when to pick each mode. Each strategy’s code lives in `com.appdimens.kmp.compose.<strategy>` and `com.appdimens.kmp.code.<strategy>` with **no cross-imports** between strategies.
 
-**Modules (3.2.0):** principal `appdimens-kmp` (scaled + core/common/plain); strategy modules `appdimens-kmp-<strategy>`; BOM `appdimens-kmp-bom`. See [README — Installation](../README.md#installation-v320) · [MODULES.md](MODULES.md).
+**Modules (3.3.0):** principal `appdimens-kmp` (scaled + core/common/plain); strategy modules `appdimens-kmp-<strategy>`; BOM `appdimens-kmp-bom`. See [README — Installation](../README.md#installation-v330) · [MODULES.md](MODULES.md).
 
 ### 1.0.0 Changes (KMP port)
 
@@ -15,6 +15,13 @@ This folder goes deeper into each **scaling strategy** in [AppDimens Dynamic](..
 - **DimenMetrics eager AR**: `normalizedAspectRatio` / `logNormalizedAspectRatio` changed from `lazy` to plain `val`.
 - **R8 pre-shrink for all AARs**: all 14 Android modules ship R8-optimized bytecode (`optimization { minify = true }`).
 - **BenchLab KMP**: competitor benchmark (Dynamic vs SDPS vs Lib #2) that runs on Android, JVM, iOS, macOS and the browser.
+
+### 3.3.0 Changes
+
+- **New module `appdimens-kmp-custom`**: your own strategies ([custom](custom/README.md)).
+- **Inches are right**: they were 25.4 times too small.
+- Resize candidates are `min + i × step`, without drift.
+- Web: `defaultPlatformContext()` no longer divides the window by `devicePixelRatio`.
 
 ### 3.2.0 Changes (audit fixes + full target matrix)
 
@@ -44,7 +51,7 @@ For **cache, bypass, and performance**, see also [library/PERFORMANCE.md](../lib
 
 ## Summary
 
-| Strategy | Maven artifact (3.2.0) | Document |
+| Strategy | Maven artifact (3.3.0) | Document |
 |----------|------------------------|----------|
 | **Unified math (all strategies)** | — | [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) |
 | **Module graph / packaging** | see [MODULES.md](MODULES.md) | [MODULES.md](MODULES.md) |
@@ -70,7 +77,7 @@ For **cache, bypass, and performance**, see also [library/PERFORMANCE.md](../lib
 - [PRD.md](PRD.md) · [PDR.md](PDR.md)
 
 0. [KDoc API — root index](index.md)  
-0a. [Modules — Maven/Gradle graph (3.2.0)](MODULES.md)  
+0a. [Modules — Maven/Gradle graph (3.3.0)](MODULES.md)  
 0b. [Mathematics & calculus — formal reference](MATHEMATICS-AND-CALCULUS.md)  
 1. [Compose API reference — conventions & scaled catalog](COMPOSE-API-CONVENTIONS.md)  
 2. [Scaled](scaled.md) — recommended starting point  
