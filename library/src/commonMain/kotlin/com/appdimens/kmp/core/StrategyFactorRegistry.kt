@@ -82,9 +82,9 @@ object StrategyFactorRegistry {
  * PT Constrói métricas compartilhadas a partir de [ScreenConfiguration].
  */
 internal fun sharedMetricsFrom(screen: ScreenConfiguration): SharedScreenMetrics {
-    val sw = screen.smallestScreenWidthDp.toFloat()
-    val maxDim = maxOf(screen.screenWidthDp.toFloat(), screen.screenHeightDp.toFloat())
-    val minDim = minOf(screen.screenWidthDp.toFloat(), screen.screenHeightDp.toFloat())
+    val sw = screen.smallestWidthDp
+    val maxDim = maxOf(screen.widthDp, screen.heightDp)
+    val minDim = minOf(screen.widthDp, screen.heightDp)
     val scale = sw * DimenCache.INV_BASE_RATIO
     val rawAr = if (minDim > 0) maxDim / minDim else 1.0f
     val normalizedAr = rawAr / 1.78f

@@ -204,9 +204,9 @@ fun Number.pwdpMode(
  */
 internal fun getQualifierValue(qualifier: DpQualifier, configuration: ScreenConfiguration): Float {
     return when (qualifier) {
-        DpQualifier.SMALL_WIDTH -> configuration.smallestScreenWidthDp.toFloat()
-        DpQualifier.HEIGHT -> configuration.screenHeightDp.toFloat()
-        DpQualifier.WIDTH -> configuration.screenWidthDp.toFloat()
+        DpQualifier.SMALL_WIDTH -> configuration.smallestWidthDp
+        DpQualifier.HEIGHT -> configuration.heightDp
+        DpQualifier.WIDTH -> configuration.widthDp
     }
 }
 
@@ -227,9 +227,9 @@ private fun Number.fastPercentPx(context: AppDimensContext, qualifier: DpQualifi
         val m = DimenCache.coherentMetrics(context)
         val base = this.toFloat()
         val dim = when (qualifier) {
-            DpQualifier.SMALL_WIDTH -> m.smallestScreenWidthDp.toFloat()
-            DpQualifier.WIDTH -> m.screenWidthDp.toFloat()
-            DpQualifier.HEIGHT -> m.screenHeightDp.toFloat()
+            DpQualifier.SMALL_WIDTH -> m.smallestWidthDp
+            DpQualifier.WIDTH -> m.widthDp
+            DpQualifier.HEIGHT -> m.heightDp
         }
         if (!applyAspectRatio) return base * dim * DimenCache.INV_BASE_RATIO * m.density
         val diff = dim - DesignScaleConstants.BASE_WIDTH_DP

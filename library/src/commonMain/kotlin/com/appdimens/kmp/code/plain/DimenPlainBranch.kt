@@ -37,9 +37,9 @@ fun qualifierMeetsThreshold(
     qualifierValue: Number,
 ): Boolean {
     val v = when (qualifierType) {
-        DpQualifier.SMALL_WIDTH -> configuration.smallestScreenWidthDp.toFloat()
-        DpQualifier.HEIGHT -> configuration.screenHeightDp.toFloat()
-        DpQualifier.WIDTH -> configuration.screenWidthDp.toFloat()
+        DpQualifier.SMALL_WIDTH -> configuration.smallestWidthDp
+        DpQualifier.HEIGHT -> configuration.heightDp
+        DpQualifier.WIDTH -> configuration.widthDp
     }
     return v >= qualifierValue.toFloat()
 }

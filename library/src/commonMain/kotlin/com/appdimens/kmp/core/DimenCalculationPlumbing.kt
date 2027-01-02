@@ -51,9 +51,9 @@ object DimenCalculationPlumbing {
         if (!ignoreMultiWindows) return false
         val multiWindow = context?.isInMultiWindowMode
         if (multiWindow != null) return multiWindow
-        val swDp = configuration.smallestScreenWidthDp.toFloat()
+        val swDp = configuration.smallestWidthDp
         if (swDp <= 0f) return false
-        val cwDp = configuration.screenWidthDp.toFloat()
+        val cwDp = configuration.widthDp
         return (swDp - cwDp) >= (swDp * 0.1f)
     }
 
@@ -69,16 +69,16 @@ object DimenCalculationPlumbing {
 
     fun readScreenDp(configuration: ScreenConfiguration, actualQualifier: DpQualifier): Float =
         when (actualQualifier) {
-            DpQualifier.HEIGHT -> configuration.screenHeightDp.toFloat()
-            DpQualifier.WIDTH -> configuration.screenWidthDp.toFloat()
-            DpQualifier.SMALL_WIDTH -> configuration.smallestScreenWidthDp.toFloat()
+            DpQualifier.HEIGHT -> configuration.heightDp
+            DpQualifier.WIDTH -> configuration.widthDp
+            DpQualifier.SMALL_WIDTH -> configuration.smallestWidthDp
         }
 
     fun smallestSideDp(configuration: ScreenConfiguration): Float =
-        minOf(configuration.screenWidthDp.toFloat(), configuration.screenHeightDp.toFloat())
+        minOf(configuration.widthDp, configuration.heightDp)
 
     fun largestSideDp(configuration: ScreenConfiguration): Float =
-        maxOf(configuration.screenWidthDp.toFloat(), configuration.screenHeightDp.toFloat())
+        maxOf(configuration.widthDp, configuration.heightDp)
 
     /**
      * Multiplicative factor for optional aspect-ratio correction (perceptual / power-style paths).

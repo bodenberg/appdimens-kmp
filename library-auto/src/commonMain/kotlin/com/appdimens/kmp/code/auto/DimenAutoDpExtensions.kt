@@ -204,9 +204,9 @@ fun Number.awdpMode(
  */
 internal fun getQualifierValue(qualifier: DpQualifier, configuration: ScreenConfiguration): Float {
     return when (qualifier) {
-        DpQualifier.SMALL_WIDTH -> configuration.smallestScreenWidthDp.toFloat()
-        DpQualifier.HEIGHT -> configuration.screenHeightDp.toFloat()
-        DpQualifier.WIDTH -> configuration.screenWidthDp.toFloat()
+        DpQualifier.SMALL_WIDTH -> configuration.smallestWidthDp
+        DpQualifier.HEIGHT -> configuration.heightDp
+        DpQualifier.WIDTH -> configuration.widthDp
     }
 }
 
@@ -227,9 +227,9 @@ private fun Number.fastAutoPx(context: AppDimensContext, qualifier: DpQualifier,
         val m = DimenCache.coherentMetrics(context)
         val base = this.toFloat()
         val dim = when (qualifier) {
-            DpQualifier.SMALL_WIDTH -> m.smallestScreenWidthDp.toFloat()
-            DpQualifier.WIDTH -> m.screenWidthDp.toFloat()
-            DpQualifier.HEIGHT -> m.screenHeightDp.toFloat()
+            DpQualifier.SMALL_WIDTH -> m.smallestWidthDp
+            DpQualifier.WIDTH -> m.widthDp
+            DpQualifier.HEIGHT -> m.heightDp
         }
         val inv = DimenCache.INV_BASE_RATIO
         val transition = 480f

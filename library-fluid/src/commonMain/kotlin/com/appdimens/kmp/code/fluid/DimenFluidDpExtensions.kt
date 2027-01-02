@@ -204,9 +204,9 @@ fun Number.fwdpMode(
  */
 internal fun getQualifierValue(qualifier: DpQualifier, configuration: ScreenConfiguration): Float {
     return when (qualifier) {
-        DpQualifier.SMALL_WIDTH -> configuration.smallestScreenWidthDp.toFloat()
-        DpQualifier.HEIGHT -> configuration.screenHeightDp.toFloat()
-        DpQualifier.WIDTH -> configuration.screenWidthDp.toFloat()
+        DpQualifier.SMALL_WIDTH -> configuration.smallestWidthDp
+        DpQualifier.HEIGHT -> configuration.heightDp
+        DpQualifier.WIDTH -> configuration.widthDp
     }
 }
 
@@ -226,9 +226,9 @@ private fun Number.fastFluidPx(context: AppDimensContext, qualifier: DpQualifier
     if (DimenCache.isScalingEnabled() && (qualifier == DpQualifier.SMALL_WIDTH || !applyAspectRatio)) {
         val m = DimenCache.coherentMetrics(context)
         val dim = when (qualifier) {
-            DpQualifier.SMALL_WIDTH -> m.smallestScreenWidthDp.toFloat()
-            DpQualifier.WIDTH -> m.screenWidthDp.toFloat()
-            DpQualifier.HEIGHT -> m.screenHeightDp.toFloat()
+            DpQualifier.SMALL_WIDTH -> m.smallestWidthDp
+            DpQualifier.WIDTH -> m.widthDp
+            DpQualifier.HEIGHT -> m.heightDp
         }
         val base = this.toFloat()
         val minV = base * 0.8f

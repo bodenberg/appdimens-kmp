@@ -91,4 +91,14 @@ class ComposeRememberStampsTest {
             scaledEntryRememberStamp(0, c, 1f, true),
         )
     }
+
+    @Test
+    fun everyStamp_tracksTheFractionOfTheWindow() {
+        val stamps = listOf(411f, 411.25f, 411.43f, 411.5f).map { width ->
+            val window = ScreenConfiguration.ofWindow(width, 867.43f, densityDpi = 420)
+            layoutRememberStamp(window) to scaledEntryRememberStamp(0, window, 1f, false)
+        }
+        assertEquals(4, stamps.map { it.first }.toSet().size)
+        assertEquals(4, stamps.map { it.second }.toSet().size)
+    }
 }

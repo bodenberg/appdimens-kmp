@@ -400,8 +400,8 @@ class DimenPerimeter private constructor(
         val isLandscape = configuration.orientation == ScreenConfiguration.ORIENTATION_LANDSCAPE
         val isPortrait = configuration.orientation == ScreenConfiguration.ORIENTATION_PORTRAIT
 
-        val currentScreenWidthDp = configuration.screenWidthDp.toFloat()
-        val currentScreenHeightDp = configuration.screenHeightDp.toFloat()
+        val currentScreenWidthDp = configuration.widthDp
+        val currentScreenHeightDp = configuration.heightDp
         val aspectRatio = if (currentScreenWidthDp > 0 && currentScreenHeightDp > 0) {
             kotlin.math.max(currentScreenWidthDp, currentScreenHeightDp) / kotlin.math.min(currentScreenWidthDp, currentScreenHeightDp)
         } else 1f
@@ -472,8 +472,8 @@ class DimenPerimeter private constructor(
         val isLandscape = configuration.orientation == ScreenConfiguration.ORIENTATION_LANDSCAPE
         val isPortrait = configuration.orientation == ScreenConfiguration.ORIENTATION_PORTRAIT
 
-        val currentScreenWidthDp = configuration.screenWidthDp.toFloat()
-        val currentScreenHeightDp = configuration.screenHeightDp.toFloat()
+        val currentScreenWidthDp = configuration.widthDp
+        val currentScreenHeightDp = configuration.heightDp
         val aspectRatio = if (currentScreenWidthDp > 0 && currentScreenHeightDp > 0) {
             kotlin.math.max(currentScreenWidthDp, currentScreenHeightDp) / kotlin.math.min(currentScreenWidthDp, currentScreenHeightDp)
         } else 1f

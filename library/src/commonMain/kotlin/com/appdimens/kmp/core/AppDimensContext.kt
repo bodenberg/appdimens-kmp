@@ -97,4 +97,7 @@ fun DimenMetrics.Companion.from(
     orientation = screen.orientation,
     uiMode = screen.uiMode,
     isInMultiWindowMode = isInMultiWindowMode,
+    exactWidthDp = screen.exactWidthDp,
+    exactHeightDp = screen.exactHeightDp,
+    exactSmallestWidthDp = screen.exactSmallestWidthDp,
 )

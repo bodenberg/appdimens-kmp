@@ -36,15 +36,15 @@ internal expect fun platformDeviceClass(uiMode: Int, smallestWidthDp: Float): De
  * PT Converte o snapshot por janela do core no [ScreenSnapshot] independente de plataforma.
  */
 fun DimenMetrics.toScreenSnapshot(): ScreenSnapshot = ScreenSnapshot(
-    widthDp = screenWidthDp.toFloat(),
-    heightDp = screenHeightDp.toFloat(),
+    widthDp = widthDp,
+    heightDp = heightDp,
     smallestWidthDp = smallestWidthDp,
     density = density,
     fontScale = fontScale,
     isLandscape = when (orientation) {
         ScreenConfiguration.ORIENTATION_LANDSCAPE -> true
         ScreenConfiguration.ORIENTATION_PORTRAIT -> false
-        else -> screenWidthDp > screenHeightDp
+        else -> widthDp > heightDp
     },
     isMultiWindow = isInMultiWindowMode,
     device = platformDeviceClass(uiMode, smallestWidthDp),
